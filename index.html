@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Sana</title>
+
+<style>
+body{
+  margin:0;
+  background: radial-gradient(circle, #1a1a1a, #000);
+  color:white;
+  font-family:'Segoe UI', Arial;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* Kalp yağmuru */
+.heart{
+  position:fixed;
+  top:-10%;
+  font-size:24px;
+  animation: fall linear infinite;
+  opacity:0.8;
+}
+@keyframes fall{
+  to{
+    transform: translateY(110vh);
+    opacity:0;
+  }
+}
+
+/* Yazı alanı */
+#text{
+  position:relative;
+  z-index:10;
+  margin-top:120px;
+  font-size:20px;
+  width:80%;
+  margin-left:auto;
+  margin-right:auto;
+  min-height:140px;
+  line-height:30px;
+}
+
+/* Tıklanan kalp */
+#mainHeart{
+  font-size:70px;
+  margin-top:30px;
+  cursor:pointer;
+  animation: beat 1s infinite;
+  z-index:10;
+  position:relative;
+}
+@keyframes beat{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.25)}
+  100%{transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<div id="text"></div>
+<div id="mainHeart" onclick="changeText()">❤️</div>
+
+<script>
+// Kalp yağmuru oluştur
+for(let i=0;i<21;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(3+Math.random()*5)+"s";
+  h.style.fontSize=(16+Math.random()*20)+"px";
+  document.body.appendChild(h);
+}
+
+// GÜNCEL METİNLER
+const texts=[
+"İkimiz de eksik davrandık.\nAma ben bu eksikle yüzleşiyorum.\n\nÇünkü seni önemsiyorum.",
+"Yanlışlarım oldu.\nKabul ediyorum.\n\nAma duygum değişmedi.",
+"Sana karşı sustuğum yerler varsa,\nbu umursamadığımdan değil.\n\nKaybetmek istemediğimdendi.",
+"Affını istemek zayıflık değil.\nSeni ciddiye aldığımın göstergesi.\n\nBuradayım.",
+"Git demiyorum.\nKal diye zorlamıyorum.\n\nSadece şunu bil:\nKalbim hâlâ sende."
+];
+
+let j=0, idx=0;
+
+function type(){
+  if(j<texts[idx].length){
+    document.getElementById("text").innerHTML +=
+      texts[idx].charAt(j)==="\n" ? "<br>" : texts[idx].charAt(j);
+    j++;
+    setTimeout(type,40);
+  }
+}
+type();
+
+function changeText(){
+  idx=(idx+1)%texts.length;
+  j=0;
+  document.getElementById("text").innerHTML="";
+  type();
+}
+</script>
+
+</body>
+</html>
